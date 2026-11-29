@@ -70,3 +70,21 @@ jobs:
         working-directory: src-tauri
       - run: cargo test
         working-directory: src-tauri
+      # The steps above build for the runner's macOS. The release builds for
+      # the oldest one Note67 supports (tauri.conf.json's minimumSystemVersion),
+      # where whisper.cpp's Metal code needs symbols that a build for the
+      # current macOS never references: v0.1.30's arm64 build failed to link on
+      # ___isPlatformVersionAtLeast that way. Link the app as the release does,
+      # release profile and target included: a dev build links without the
+      # build.rs fix for that failure, so it would not catch it coming back.
+      # Its own target dir keeps these flags from rebuilding the cache above.
+      - name: Link at the release's macOS target
+        if: runner.os == 'macOS'
+        working-directory: src-tauri
+        env:
+          GGML_NATIVE: 'OFF'
+          CARGO_TARGET_DIR: target/link-check
+        run: |
+          export MACOSX_DEPLOYMENT_TARGET=$(jq -r '.bundle.macOS.minimumSystemVersion' tauri.conf.json)
+          echo "Linking for macOS $MACOSX_DEPLOYMENT_TARGET"
+          cargo build --release --target aarch64-apple-darwin --bin note67
