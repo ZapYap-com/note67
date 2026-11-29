@@ -23,6 +23,14 @@ export function UpdatesTab() {
 
   const recentChanges = [
     {
+      version: "0.1.30",
+      date: "November 2026",
+      changes: [
+        "Transcription on a Mac runs on the GPU - the Turbo model is about five times faster than before, and every Whisper model benefits; the first transcription after installing an update takes a few seconds longer while your Mac prepares the graphics code, once",
+        "Fixed Note67 closing without warning a few seconds into a recording, or when importing audio, on Windows processors without AVX-512 - which includes recent Intel Core and Core Ultra chips",
+      ],
+    },
+    {
       version: "0.1.29",
       date: "November 2026",
       changes: [

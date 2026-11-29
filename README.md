@@ -8,7 +8,12 @@
 
 A private, local meeting notes assistant. Capture audio, transcribe locally with Whisper, and generate AI-powered summaries — all on your device.
 
-## What's New (v0.1.29)
+## What's New (v0.1.30)
+
+- Transcription on a Mac runs on the GPU — the Turbo model is about five times faster than before, and every Whisper model benefits; the first transcription after installing an update takes a few seconds longer while your Mac prepares the graphics code, once
+- Fixed Note67 closing without warning a few seconds into a recording, or when importing audio, on Windows processors without AVX-512 — which includes recent Intel Core and Core Ultra chips
+
+### v0.1.29
 
 - Security — Note67's window can no longer make the app read, write or delete files outside Note67's own folders; deleting a note deletes only its own recording, and importing audio reads only the file you picked
 - Security — transcription models are checked against their published checksum after downloading, and a failed download is no longer saved as the model
