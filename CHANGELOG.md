@@ -7,7 +7,7 @@ the people using the app.
 Earlier versions are listed on the
 [GitHub releases page](https://github.com/ZapYap-com/note67/releases).
 
-## [0.1.30] - Unreleased
+## [0.1.30] - 2026-11-29
 
 Transcription is several times faster on a Mac.
 
