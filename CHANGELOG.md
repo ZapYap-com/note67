@@ -18,6 +18,13 @@ Transcription is several times faster on a Mac.
   transcription after installing an update takes a few seconds longer while
   your Mac prepares the graphics code, once.
 
+### Fixed
+
+- On Windows, Note67 could close without warning a few seconds into a
+  recording, or when importing audio, on processors without AVX-512, which
+  includes recent Intel Core and Core Ultra chips. The Windows build no
+  longer depends on the processor it was built on.
+
 ## [0.1.29] - 2026-11-01
 
 A security release, and every library Note67 is built on brought up to

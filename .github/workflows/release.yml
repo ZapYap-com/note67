@@ -8,6 +8,12 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # whisper.cpp otherwise builds for the CPU of the runner it is compiled on:
+  # on Windows it turns AVX-512 on when the runner has it, and the app then
+  # dies with an illegal instruction on a CPU without it (issue #5).
+  # whisper-rs-sys passes GGML_* through to CMake; OFF gives a fixed baseline
+  # (AVX2, FMA, F16C and BMI2 on Windows).
+  GGML_NATIVE: 'OFF'
 
 jobs:
   release:
