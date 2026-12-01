@@ -7,6 +7,25 @@ the people using the app.
 Earlier versions are listed on the
 [GitHub releases page](https://github.com/ZapYap-com/note67/releases).
 
+## [0.1.31] - 2026-12-01
+
+Live transcription works on Windows, and transcription there runs on the
+graphics card.
+
+### Changed
+
+- Transcription on Windows runs on the GPU, with AMD, NVIDIA and Intel
+  graphics. Live transcription keeps up with the meeting, and the
+  transcript after you stop a recording arrives much sooner. A PC without
+  a usable GPU transcribes on the processor, as before.
+
+### Fixed
+
+- On Windows, the live transcript stayed empty while recording, and the
+  transcript after Stop took far longer than it should. The transcription
+  engine in the Windows build was not optimized; on the processor alone it
+  is now about 15 times faster.
+
 ## [0.1.30] - 2026-11-29
 
 Transcription is several times faster on a Mac.

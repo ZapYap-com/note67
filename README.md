@@ -8,7 +8,12 @@
 
 A private, local meeting notes assistant. Capture audio, transcribe locally with Whisper, and generate AI-powered summaries — all on your device.
 
-## What's New (v0.1.30)
+## What's New (v0.1.31)
+
+- Transcription on Windows runs on the GPU, with AMD, NVIDIA and Intel graphics — live transcription keeps up with the meeting, and the transcript after you stop a recording arrives much sooner; a PC without a usable GPU transcribes on the processor, as before
+- Fixed the live transcript staying empty while recording on Windows, and the transcript after Stop taking far longer than it should — on the processor alone, transcription there is now about 15 times faster
+
+### v0.1.30
 
 - Transcription on a Mac runs on the GPU — the Turbo model is about five times faster than before, and every Whisper model benefits; the first transcription after installing an update takes a few seconds longer while your Mac prepares the graphics code, once
 - Fixed Note67 closing without warning a few seconds into a recording, or when importing audio, on Windows processors without AVX-512 — which includes recent Intel Core and Core Ultra chips
