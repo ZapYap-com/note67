@@ -85,6 +85,20 @@ jobs:
             echo "NOTES_EOF"
           } >> "$GITHUB_OUTPUT"
 
+      # cmake-rs, which whisper-rs-sys builds whisper.cpp with, overwrites
+      # CMAKE_<LANG>_FLAGS_RELEASE under MSVC's Visual Studio generator with
+      # flags that carry no optimization level, so whisper.cpp was compiled
+      # unoptimized: ~15x slower, too slow for live transcription to produce
+      # any text. It leaves the variables alone when they are already
+      # defined, and whisper-rs-sys passes CMAKE_* through to CMake. Dash
+      # flags, not slashes, so no MSYS shell mistakes them for paths.
+      - name: Optimize whisper.cpp (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: bash
+        run: |
+          echo "CMAKE_C_FLAGS_RELEASE=-MD -O2 -Ob2 -DNDEBUG" >> "$GITHUB_ENV"
+          echo "CMAKE_CXX_FLAGS_RELEASE=-MD -O2 -Ob2 -DNDEBUG" >> "$GITHUB_ENV"
+
       - name: Import Apple certificate
         if: matrix.platform == 'macos-latest'
         env:
