@@ -257,6 +257,27 @@ npm run tauri dev
 npm run tauri build
 ```
 
+### Building on Windows
+
+Whisper runs on the GPU through Vulkan on Windows, which needs a little more
+set-up than macOS:
+
+- The [Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows):
+  `winget install KhronosGroup.VulkanSDK`
+- Visual Studio's **C++ CMake tools for Windows** component, for Ninja
+
+Then dot-source the set-up script in each PowerShell session before building:
+
+```powershell
+. .\scripts\setup-windows-build.ps1
+npm run tauri dev
+```
+
+It points the build at the SDK, switches CMake to Ninja (under the default
+Visual Studio generator whisper.cpp builds unoptimized), puts Cargo's target
+directory beside the checkout (ggml's Vulkan build passes Windows' path limit
+under a long one), and fetches the Vulkan loader that the installer ships.
+
 ## Scripts
 
 | Command | Description |

@@ -59,6 +59,10 @@ core-foundation = "0.10"
 # Windows-specific dependencies for system audio capture via WASAPI loopback
 [target.'cfg(target_os = "windows")'.dependencies]
 wasapi = "0.26"
+# Vulkan for whisper.cpp on Windows: one backend for AMD, NVIDIA and Intel
+# GPUs. Building needs the Vulkan SDK (VULKAN_SDK set); ggml falls back to
+# the CPU at runtime when no usable Vulkan device is found.
+whisper-rs = { version = "0.16", features = ["vulkan"] }
 
 [dev-dependencies]
 # The mock runtime, to check the capability file against the real config.

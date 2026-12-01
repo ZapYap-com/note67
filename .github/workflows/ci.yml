@@ -61,9 +61,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+      # Windows builds whisper.cpp on Vulkan: see scripts/setup-windows-build.ps1.
+      # Its target dir is short and beside the checkout (ggml-vulkan's paths
+      # pass Windows' limit otherwise), so the cache follows it there.
+      - name: Set up the Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/setup-windows-build.ps1
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: ${{ runner.os == 'Windows' && 'src-tauri -> ../../t' || 'src-tauri' }}
       # tauri::generate_context! expects frontendDist (../dist) to exist.
       - run: mkdir -p dist
       - run: cargo clippy --all-targets -- -D warnings

@@ -140,6 +140,8 @@ vite.config.ts.timestamp-*
 
 # Tauri
 src-tauri/target/
+# Vulkan loader shipped with the Windows build (scripts/fetch-vulkan-runtime.ps1)
+src-tauri/vulkan/
 
 # Playwright (commit config/specs/mocks; ignore generated output)
 test-results/

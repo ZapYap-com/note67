@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "vulkan/vulkan-1.dll": "vulkan-1.dll",
+      "vulkan/VulkanRT-License.txt": "licenses/VulkanRT-License.txt"
+    }
+  }
+}
